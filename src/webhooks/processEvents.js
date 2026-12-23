@@ -22,18 +22,16 @@ async function processPendingWebhookEvents() {
   try {
     // 1. Process ordinary Payment events
     const paymentEvents = db.prepare(`
-      SELECT
-        webhook_events.event_id,
-        webhook_events.payment_id,
-        webhook_events.event_type
-      FROM webhook_events
-      INNER JOIN payments
-        ON payments.payment_id = webhook_events.payment_id
-      WHERE webhook_events.processed_at IS NULL
-        AND webhook_events.payment_id IS NOT NULL
-      ORDER BY webhook_events.received_at ASC
-      LIMIT 20
-    `).all();
+  SELECT
+    webhook_events.event_id,
+    webhook_events.payment_id,
+    webhook_events.event_type
+  FROM webhook_events
+  WHERE webhook_events.processed_at IS NULL
+    AND webhook_events.payment_id IS NOT NULL
+  ORDER BY webhook_events.received_at ASC
+  LIMIT 20
+`).all();
 
     for (const event of paymentEvents) {
       try {
