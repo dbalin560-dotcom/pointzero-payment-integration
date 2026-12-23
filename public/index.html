@@ -1,0 +1,277 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Demo Store | Checkout</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="checkout">
+    <header class="header">
+      <div class="logo">DEMO STORE</div>
+      <div class="secure">Sandbox checkout</div>
+    </header>
+
+    <section class="card">
+
+      <!-- Navigation -->
+      <nav class="tabs">
+        <button
+          type="button"
+          id="tab-checkout"
+          class="tab-button active"
+        >
+          Checkout
+        </button>
+
+        <button
+          type="button"
+          id="tab-payments"
+          class="tab-button"
+        >
+          Payments
+        </button>
+
+        <button
+          type="button"
+          id="tab-links"
+          class="tab-button"
+        >
+          Payment Links
+        </button>
+      </nav>
+
+      <!-- CHECKOUT TAB -->
+      <div id="checkout-tab" class="tab-panel active">
+
+        <h1>Complete your payment</h1>
+        <p class="subtitle">Choose your payment method below.</p>
+
+        <form id="checkout-form">
+          <label for="amount">Payment amount</label>
+          <input
+            id="amount"
+            type="number"
+            min="0.01"
+            step="0.01"
+            value="100"
+            required
+          >
+
+          <label>Payment method</label>
+
+          <div class="methods">
+            <label class="method">
+              <input type="radio" name="method" value="upi_v2_in" checked>
+              <span>
+                <strong>UPI</strong>
+                <small>India · INR</small>
+              </span>
+            </label>
+
+            <label class="method">
+              <input type="radio" name="method" value="blik_pl">
+              <span>
+                <strong>BLIK</strong>
+                <small>Poland · PLN</small>
+              </span>
+            </label>
+          </div>
+
+          <div id="blik-fields" class="hidden">
+            <label for="email">Email</label>
+            <input
+              id="email"
+              type="email"
+              placeholder="payer@example.com"
+            >
+
+            <label for="blik-code">BLIK code</label>
+            <input
+              id="blik-code"
+              type="text"
+              inputmode="numeric"
+              maxlength="6"
+              placeholder="123456"
+            >
+          </div>
+
+          <button id="pay-button" type="submit">
+            Continue to payment
+          </button>
+        </form>
+
+        <div id="message" class="message"></div>
+
+        <section id="latest-payment" class="latest-payment hidden">
+  <div class="section-divider"></div>
+
+  <h2>Latest payment</h2>
+
+  <div id="latest-payment-info"></div>
+
+  <div id="latest-payment-action"></div>
+
+  <div id="latest-payment-utr" class="hidden">
+    <label for="latest-utr">UPI transaction reference (UTR)</label>
+    <input
+      id="latest-utr"
+      type="text"
+      inputmode="numeric"
+      maxlength="12"
+      placeholder="12-digit UTR"
+    >
+
+    <button id="latest-submit-utr" type="button">
+      Submit UTR
+    </button>
+  </div>
+
+  <button id="latest-refresh-status" type="button" class="secondary">
+    Check payment status
+  </button>
+
+  <div id="latest-status-message" class="status-message"></div>
+</section>
+      </div>
+
+      <!-- PAYMENTS TAB -->
+      <div id="payments-tab" class="tab-panel hidden">
+
+        <h1>Payments</h1>
+        <p class="subtitle">View and manage your payment attempts.</p>
+
+        <section id="payment-history" class="payment-history hidden">
+          <h2>Payment attempts</h2>
+          <p class="section-description">
+            Select a payment to view its details and check its status.
+          </p>
+
+          <div id="payment-list"></div>
+        </section>
+
+        <section id="payment-details" class="payment-details hidden">
+          <div class="section-divider"></div>
+
+          <h2>Selected payment</h2>
+
+          <div id="selected-payment-info"></div>
+
+          <div id="action-details"></div>
+
+          <div id="utr-section" class="hidden">
+            <label for="utr">UPI transaction reference (UTR)</label>
+            <input
+              id="utr"
+              type="text"
+              inputmode="numeric"
+              maxlength="12"
+              placeholder="12-digit UTR"
+            >
+
+            <button id="submit-utr" type="button">
+              Submit UTR
+            </button>
+          </div>
+
+          <button id="refresh-status" type="button" class="secondary">
+            Check payment status
+          </button>
+
+          <div id="status-message" class="status-message"></div>
+        </section>
+
+      </div>
+
+      <!-- PAYMENT LINKS TAB -->
+      <div id="links-tab" class="tab-panel hidden">
+
+        <h1>Payment Links</h1>
+        <p class="section-description">
+          Create and manage hosted payment links.
+        </p>
+
+        <section id="payment-links-section" class="payment-links-section">
+
+          <form id="payment-link-form">
+            <label for="link-amount">Amount</label>
+            <input
+              id="link-amount"
+              type="number"
+              min="0.01"
+              step="0.01"
+              value="10"
+              required
+            >
+
+            <label for="link-currency">Currency</label>
+            <select id="link-currency">
+              <option value="PLN">PLN</option>
+              <option value="INR">INR</option>
+              <option value="MXN">MXN</option>
+            </select>
+
+            <label for="link-country">Payer country</label>
+            <select id="link-country">
+              <option value="PL">Poland (PL)</option>
+              <option value="IN">India (IN)</option>
+              <option value="MX">Mexico (MX)</option>
+            </select>
+
+            <label for="link-reference">Reference (optional)</label>
+            <input
+              id="link-reference"
+              type="text"
+              placeholder="order-12345"
+            >
+
+            <label for="link-description">Description (optional)</label>
+            <input
+              id="link-description"
+              type="text"
+              placeholder="Order payment"
+            >
+
+            <button id="create-link-button" type="submit">
+              Create Payment Link
+            </button>
+          </form>
+
+          <div id="link-message" class="message"></div>
+
+          <div id="created-link" class="created-link hidden">
+            <h3>Payment Link created</h3>
+            <div id="created-link-info"></div>
+            <button id="copy-link-button" type="button">
+              Copy checkout URL
+            </button>
+          </div>
+
+          <div class="section-divider"></div>
+
+          <div class="history-heading">
+            <h3>Created links</h3>
+            <button
+              id="refresh-links-button"
+              type="button"
+              class="secondary"
+            >
+              Refresh list
+            </button>
+          </div>
+
+          <div id="payment-link-list"></div>
+
+        </section>
+      </div>
+
+    </section>
+
+    <footer>Demo Store · PointZero Sandbox</footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
